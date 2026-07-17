@@ -104,9 +104,10 @@ export default class Tracker {
    * @param {Object} data rollback data
    */
   static normalize(model, data) {
-    let container = this.container(model);
-    let serializer = container.lookup('serializer:-rest');
-    serializer.set('store', model.store);
+    // `serializer:-rest` is no longer auto-registered under ember-data 5.x (it was a
+    // classic-only private registration); use the store's own serializer resolution
+    // instead, which already returns a fully set-up serializer for this model.
+    let serializer = model.store.serializerFor(model.constructor.modelName);
     return serializer.normalize(model.constructor, data);
   }
 
