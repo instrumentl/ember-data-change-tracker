@@ -1,8 +1,7 @@
-import Ember from 'ember';
-import Model from 'ember-data/model';
+import Mixin from '@ember/object/mixin';
 import Tracker from './tracker';
 
-Model.reopen({
+export default Mixin.create({
 
   init(){
     this._super(...arguments);
@@ -40,7 +39,7 @@ Model.reopen({
    * @returns {*}
    */
   modelChanges() {
-    let changed = Ember.assign({}, this.changedAttributes());
+    let changed = Object.assign({}, this.changedAttributes());
     let trackerInfo = Tracker.metaInfo(this);
     for (let key in trackerInfo) {
       if (!changed[key] && trackerInfo.hasOwnProperty(key)) {
