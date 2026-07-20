@@ -1,7 +1,7 @@
-import Model from '@ember-data/model';
+import Mixin from '@ember/object/mixin';
 import Tracker from './tracker';
 
-Model.reopen({
+export default Mixin.create({
 
   init(){
     this._super(...arguments);
